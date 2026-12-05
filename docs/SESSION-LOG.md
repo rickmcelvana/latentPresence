@@ -1193,3 +1193,10 @@ Did: the site's home page gains two cards, characters you make and plugins, and 
 Left: Rick pushes; the architect runs `pnpm plugin:index --out ../latentpresence.com/plugins/index.json plugins/wheel-of-the-year`, adds tags, lists it on the site's plugins page; Rick pushes the site, then tags `v1.1.0`. The site's "Version 1.0" fine print changes when 1.1 is published. Office's morning plan: Rick reports the next firing.
 Decisions: none.
 Lessons: none new.
+
+## 2026-12-05 claude (35) — the room remodel: a Blender room, its light baked in
+Did: Read where "the 3D room remodel" stands: it is P7-T03 Set v2, never started; today's room is primitives in `stage.ts` with live light. Rick chose a Blender room with baked light over richer primitives. ADR-75 written as proposed (pinned `.glb` behind consent, primitive room as fallback, named anchors keep the boards, `STAGE_PROPS` and the desk test, time of day from baked variants, measured against today's room first); P7-T03 amended. Docs only.
+Left: Blender 5.2 (`Z:\Blender 5.2`) runs Blender Lab's MCP extension 1.0.3 on localhost:9876, but Claude Code has no MCP client for it since the reinstall; its setup page (blender.org/lab/mcp-server) is behind a Cloudflare check, so the client command is unverified. Start when Rick has full attention.
+Next: 1.1's remaining steps and the hosted deploy, unless Rick takes P7-T03 first.
+Decisions: ADR-75 proposed (route accepted by Rick).
+Lessons: none new.

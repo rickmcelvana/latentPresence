@@ -455,9 +455,10 @@ Done when: in `/chat`, swapping between the placeholder, the generated Alice and
 **Amended 2026-10-16:** R-55 passed for the swap and for imported files (D-57); the generated Alice is taken out (not good enough to ship; ADR-59 amended). The library is the placeholder plus the person's own `.vrm` files. A VRoid male preset for Theo is open, Rick's call.
 **Amended 2026-11-03:** Theo has his own default body, a VRoid Studio model (`assets/bodies/theo.vrm`, ADR-59 amended). Alice stays on the placeholder.
 
-### P7-T03 Set v2 — owner: human + sub
+### P7-T03 Set v2 — owner: main + human (ADR-75, proposed 2026-12-05)
 Baked lighting, time-of-day variants, props with hooks for idle behaviours.
 Done when: budget held (60 fps at 1080p).
+**Route chosen 2026-12-05 (Rick):** a room made in Blender with its light baked in, a pinned `.glb` behind consent, today's primitive room as the fallback (ADR-75). The architect builds it in Blender through Blender Lab's MCP add-on with Rick present; it starts when Rick has full attention. First: wire the MCP client into Claude Code (not set up since the PC was reinstalled), then measure today's room as the baseline, then a brief.
 
 ### P7-T04 Audio2Face-3D bridge (optional) — owner: main
 Companion module streaming TTS audio to Audio2Face-3D SDK and returning blendshape frames over WS; renderer consumes ARKit passthrough.

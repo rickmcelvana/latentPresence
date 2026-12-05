@@ -77,6 +77,7 @@ One entry per decision. `proposed` until Rick confirms, then `accepted`. Superse
 | ADR-72 | Plugins: a manifest bundling instructions, declarative tools over built-in primitives, data, pinned assets, board layouts, MCP servers and schedule presets; no plugin code in the page; per character, loaded lazily; installed from a folder, zip or URL behind a consent screen; a static index on latentpresence.com, fetched only when asked | accepted 2026-11-06 (Rick); item 4 amended 2026-11-06 (load directly by default, measured; accepted by Rick) | 2026-11-05 |
 | ADR-73 | Office writes through the companion's own Files server: read and write tools for .xlsx and .docx, writing only in folders opened for writing through a native dialog, and only over files she made; the Office plugin declares no servers | accepted 2026-11-06 (Rick, after R-69) | 2026-11-06 |
 | ADR-74 | Characters people make: built-ins plus the person's own, kept in this browser; an id made once (`u-…`); Alice and Theo duplicated, never edited; an editor in Settings → Character; the AI disclosure fixed in the prompt; deleting keeps or forgets the memories (`MemoryStore.forgetCharacter`); shared as a `.persona.json` file; plugins offering characters later | accepted 2026-11-08 (Rick) | 2026-11-07 |
+| ADR-75 | Set v2 is a room made in Blender with its light baked in: a pinned `.glb` behind consent, today's primitive room kept as the fallback; named anchors keep the boards, props and tests where they are; real-time light for her only; time of day from baked variants; measured against today's room first | proposed; route accepted 2026-12-05 (Rick: "go with the blender baked room") | 2026-12-05 |
 
 ---
 
@@ -3370,3 +3371,45 @@ The editor's rules and the delete code now load only when used: Settings went to
 and is 228.6 of 230 kB without.
 
 **Build note, P11-T05 (2026-11-09).** Export and import load on use (`characters/share.ts`, `CharacterImport.tsx`); Settings is 229.0 of 230 kB. Choices the ADR left open, taken here: an id is kept only when it looks like one the app makes (`u-` and lowercase letters, digits, hyphens), since it names a URL path and a memory namespace; anything else comes in as new, as Alice's and Theo's do. A character added as new whose name someone here already has is called "(imported)". A voice the app does not have is replaced by Alice's, with a warning, rather than refused. Replacing keeps the stored body and when it was made. Files over 64 kB are refused unread. The claims-human warning shows on import as in the editor.
+
+## ADR-75 Set v2: a room made in Blender, its light baked in (proposed 2026-12-05, P7-T03)
+
+**Context.** P7-T03 says "baked lighting, time-of-day variants, props with hooks for idle
+behaviours; done when 60 fps at 1080p". Today's room (`packages/avatar/src/vrm/stage.ts`, P2-T05)
+is primitives in `STAGE_PALETTE` colours, lit live by three lights and one shadow map, and was
+kept download-free on purpose (P2-T05 brief, rule 5) so it needed no consent. Primitives cannot
+carry baked light, so a baked room is an asset. Fixed points it must keep: the whiteboard at x
+−1.27 and the screen at x 1.27, y 1.45, measured against the `medium` framing (ADR-49), with plugin
+layouts drawn on them (ADR-72 item 6); the idle looks aim at `STAGE_PROPS` (window, whiteboard,
+screen, desk; ADR-50); `stage.test.ts` proves the desk is off every preset's line to her; the
+transcript drawer covers the right of the room. The room's cost on an integrated GPU is unmeasured
+(R-13's laptop half); the bare avatar held 59.9 fps at 540p on a UHD 600 (D-72). Rick chose this
+route over richer primitives on 2026-12-05.
+
+**Decisions (recommended).**
+
+1. **Made in Blender (5.2 on Rick's PC) by the architect** through Blender Lab's MCP add-on, with
+   Rick watching and approving. The `.blend` source is committed (LFS) beside the export, so the
+   room can be rebaked by anyone.
+2. **Shipped as a pinned `.glb`** in `assets/rooms/` (LFS, ADR-70's commit and SHA-256), behind the
+   consent screen like a body (size, licence, source). **Today's primitive room stays** as the room
+   before consent, for anyone who declines, and for node tests. Everything in it is made here and
+   licensed with the repository; anything third-party is CC0 with its source recorded in
+   `docs/SURFACE.md`. Size target: under 10 MB, measured; no texture format that needs a transcoder
+   download.
+3. **Named anchors are the contract.** The `.glb` carries empties named for the boards, the window,
+   the desk and her standing mark; the boards stay canvas-drawn meshes (ADR-49) placed on their
+   anchors, and `STAGE_PROPS` is read from them. The desk test runs over the loaded room's boxes.
+   The anchors may move only with the board layouts measured again at `medium`.
+4. **Light baked into the room; live light for her only.** Cycles bakes the room's light (lightmap
+   or base colour, whichever measures cheaper and looks right in three's MToon-lit scene); the key,
+   fill and rim keep lighting the character, and her shadow falls on the floor.
+5. **Time of day from baked variants** (two to four: morning, day, evening, night), chosen or
+   blended by the person's clock, the idle planner's own periods (ADR-50). How many is decided by
+   size and the cost of blending.
+6. **Measured first.** Before modelling, today's room is read at 1080p on this PC and with the
+   laptop (R-13) for a baseline. Done when: 60 fps at 1080p here, no worse than today's room on the
+   integrated GPU, and the boards, idle looks and plugin layouts unchanged in `/dev/avatar`.
+
+**Not measured when proposed.** The `.glb`'s size, the bake's look under three's tone mapping,
+lightmap versus baked base colour, and the cost of blending two variants.

@@ -9,7 +9,7 @@
 - **The product site `latentpresence.com` left this repository on 2026-10-17** (Rick: `site/` deleted, now its own repository, `rickmcelvana/latentpresence.com`, branch `master`, at `Z:\dev\latent\latentpresence.com` on this PC). ADR-16 said Caddy serves `<checkout>/site` — a `git pull` on the server removes it unless the server was moved too.
 - **Phase:** **1.0 shipped 2026-11-05** (`v1.0.0`, ADR-71). Since then, on `main` and **in no release yet**: **Phase 10, Plugins — done 2026-11-10** (ADR-72, ADR-73; Tarot and Office, the index on latentpresence.com, `docs/plugins.md`; R-70 passed, D-76: a friend's Wheel of the Year from the guide alone) and **Phase 11, Characters people make — exit criterion met 2026-11-10** (ADR-74; the editor, the fixed AI disclosure, forgetting, export and import, `docs/characters.md`; R-72 passed, D-77); P11-T06 (a plugin offers a character) waits for tester feedback. Phases 0, 3–6, 8 and 9 complete; 1 and 2 done but for the laptop session (R-9, R-13); 7 has T02 done and the rest paused or not started. The per-task detail is in `docs/HISTORY.md` and `docs/LLM-PLAN.md`.
 - **Current task:** **1.1.0 prepared** (version, notes in `docs/releases/v1.1.0.md`, README; Wheel of the Year in `plugins/`). In order: Rick pushes; the architect writes Wheel of the Year's index entry from the pushed commit and lists it on the site; Rick pushes the site; then Rick tags `v1.1.0` (`docs/release.md`). Office's morning plan errored once while Rick was away (perhaps a small model): Rick reports the next firing.
-- **Next task:** after 1.1, deploy the hosted app from `main` (`docs/deploy.md`). Then: P11-T06 after tester feedback, P7-T03 (Set v2). Rick: the laptop session (R-9, R-13). **Testers get the app from the [latest release](https://github.com/rickmcelvana/latentPresence/releases/latest)** (unsigned: SmartScreen's "More info → Run anyway"); installed copies update from Settings → This app.
+- **Next task:** after 1.1, deploy the hosted app from `main` (`docs/deploy.md`). Then: P11-T06 after tester feedback, and **P7-T03 Set v2: the room made in Blender with baked light** (route chosen by Rick 2026-12-05, ADR-75 proposed), started when Rick has full attention: wire the Blender MCP client into Claude Code first, then measure today's room. Rick: the laptop session (R-9, R-13). **Testers get the app from the [latest release](https://github.com/rickmcelvana/latentPresence/releases/latest)** (unsigned: SmartScreen's "More info → Run anyway"); installed copies update from Settings → This app.
 - **Blockers:** none. `.env` is back on this PC (2026-11-08); `sqlx-cli` is not installed, so the `.sqlx` cache cannot be refreshed here yet.
 - **Characters (ADR-55, ADR-59, ADR-74):** Alice (default) and Theo, `personas/*.persona.json`, plus the person's own, kept in the browser's IndexedDB with fixed `u-` ids; the id is the memory namespace. Alice wears the pixiv placeholder by default and Theo a VRoid Studio model (`assets/bodies/theo.vrm`, ADR-59 amended); a person can wear their own `.vrm` per character, swapped live (`/chat` → Body).
 - **The desktop app (ADR-60):** the companion runs in the Tauri process on 8787 or a free port, paired by a per-launch token the page adds to every companion request; local Ollama and LM Studio go through its relay (Ollama 403s `http://tauri.localhost`); API keys in Windows Credential Manager; single instance, remembered window; closing hides to the tray (ADR-65). `pnpm desktop:build` → `apps/desktop/src-tauri/target/release/bundle/nsis/`. Icons from `apps/desktop/icon.svg` (`apps/desktop/README.md`).
@@ -40,7 +40,7 @@ In `docs/TASKS.md`, each with the command that runs it. **Open for Rick:** the *
 - [x] **P4 Memory and MariaDB** — every task done; R-27 passed 2026-10-13.
 - [x] **P5 Knowledge and tools** — complete 2026-10-12 (R-31, R-32, R-34).
 - [x] **P6 Presence, life and schedules** — complete 2026-10-14 (R-43).
-- [~] **P7 Character pipeline and realism** — T01 paused (image-to-vrm outside this repo); T02 done (D-57); T03–T05 not started.
+- [~] **P7 Character pipeline and realism** — T01 paused (image-to-vrm outside this repo); T02 done (D-57); T03 route chosen 2026-12-05 (ADR-75), not started; T04–T05 not started.
 - [x] **P8 Desktop and distribution (Windows first)** — complete 2026-10-19 (D-64): T01 2026-10-17 (ADR-60, D-58), T02 (ADR-61/62), T06 (ADR-63), T03 (ADR-64), T05 (ADR-65), T04 (ADR-66).
 - [x] **P9 Polish and 1.0** — complete 2026-11-05: `v1.0.0` tagged (ADR-67 to ADR-71).
 - [x] **P10 Plugins** — complete 2026-11-10 (ADR-72, ADR-73; R-68, R-69, R-70: D-73, D-74, D-76).
@@ -48,11 +48,11 @@ In `docs/TASKS.md`, each with the command that runs it. **Open for Rick:** the *
 
 ## Last three sessions
 
-- 2026-11-10 claude (32) — **The driver moved under a running kernel.** R-71: WebGL failed on Debian because an `apt upgrade` replaced the NVIDIA libraries under the loaded module and brought a kernel with no headers for DKMS; `linux-headers-amd64` and a reboot fixed it, and R-71 passed (D-75): hardware WebGPU in Chrome with no sandbox flag.
-
 - 2026-11-10 claude (33) — **Phases 10 and 11 met their exit criteria.** R-70 and R-72 passed (D-76, D-77); a friend's six notes went into the plugin guide; every living doc was read for staleness, PROJECT.md got its post-1.0 reset, and the next task is a 1.1 release.
 
 - 2026-11-10 claude (34) — **Eight things, three plugins, 1.1.0.** The home page shows characters and plugins (four by two); Wheel of the Year joined `plugins/`; 1.1.0 prepared, waiting on pushes and the index entry.
+
+- 2026-12-05 claude (35) — **The room remodel has a route.** P7-T03 Set v2 will be a Blender room with baked light, a pinned `.glb` behind consent, with today's primitive room as the fallback (ADR-75, proposed). Blender 5.2 runs Blender Lab's MCP add-on on 9876; Claude Code's client side is not wired yet.
 
 ## Dev-only routes
 
